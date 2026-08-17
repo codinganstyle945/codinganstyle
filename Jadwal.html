@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LigaBintang | Jadwal & Prediksi Bola</title>
+<link rel="icon" href="https://shortq.org/uploads/main/05950dd55c5e9d139658616718af7aca.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --green:#39ff14;
+    --green2:#00d94a;
+    --dark:#050807;
+    --card:rgba(11,18,14,.78);
+    --line:rgba(57,255,20,.22);
+    --text:#fff;
+    --muted:#aab5ad;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Inter,Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 15% 10%,rgba(57,255,20,.13),transparent 30%),
+      radial-gradient(circle at 85% 80%,rgba(0,217,74,.10),transparent 28%),
+      linear-gradient(135deg,#020403,#07100a 50%,#020403);
+    overflow-x:hidden;
+}
+body:before{
+    content:"";
+    position:fixed;inset:0;z-index:-2;
+    background:url("https://shortq.org/uploads/backgrounds/abc485430642a7490403578abc5d351a.gif") center/cover fixed;
+    opacity:.20;
+}
+body:after{
+    content:"";position:fixed;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(0,0,0,.58),rgba(0,0,0,.82));
+    pointer-events:none;
+}
+a{text-decoration:none;color:inherit}
+.page{width:min(980px,calc(100% - 28px));margin:auto;padding:25px 0 45px}
+
+.topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:22px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}
+.brand-badge{
+    width:40px;height:40px;border-radius:13px;
+    display:grid;place-items:center;
+    color:#041007;background:var(--green);
+    box-shadow:0 0 25px rgba(57,255,20,.4);
+}
+.icon-btn{
+    width:42px;height:42px;border:1px solid var(--line);border-radius:14px;
+    background:rgba(5,10,7,.72);color:#fff;cursor:pointer;
+    display:grid;place-items:center;font-size:17px;
+    transition:.25s;
+}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--green);color:var(--green)}
+
+.hero{
+    position:relative;overflow:hidden;
+    padding:34px 28px 30px;
+    border:1px solid var(--line);
+    border-radius:28px;
+    background:linear-gradient(145deg,rgba(12,25,16,.91),rgba(3,8,5,.82));
+    box-shadow:0 25px 70px rgba(0,0,0,.45),0 0 45px rgba(57,255,20,.08);
+}
+.hero:before{
+    content:"⚽";position:absolute;right:-15px;bottom:-38px;
+    font-size:190px;opacity:.045;transform:rotate(-15deg);
+}
+.eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 11px;border-radius:99px;
+    background:rgba(57,255,20,.09);border:1px solid var(--line);
+    color:var(--green);font-size:12px;font-weight:800;text-transform:uppercase;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(30px,6vw,58px);line-height:1.02;margin:17px 0 12px;max-width:760px;letter-spacing:-2px}
+.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;max-width:650px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:0 18px;border-radius:14px;
+    font-weight:800;font-size:13px;border:1px solid var(--line);
+    transition:.25s;
+}
+.btn-primary{background:var(--green);color:#041007;box-shadow:0 0 25px rgba(57,255,20,.22)}
+.btn-secondary{background:rgba(255,255,255,.045);color:#fff}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.btn-primary:hover{box-shadow:0 0 35px rgba(57,255,20,.45)}
+
+.ticker{
+    margin:16px 0;
+    border:1px solid var(--line);border-radius:15px;
+    overflow:hidden;background:rgba(0,0,0,.5);
+}
+.ticker-track{display:flex;width:max-content;animation:scroll 22s linear infinite}
+.ticker span{padding:12px 25px;font-size:12px;font-weight:800;color:#dfffe5;letter-spacing:.5px}
+.ticker strong{color:var(--green)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:27px 2px 12px}
+.section-title h2{font-size:18px;margin:0}
+.section-title small{color:#758078}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{
+    position:relative;overflow:hidden;
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:20px;padding:19px;
+    background:var(--card);
+    backdrop-filter:blur(15px);
+    transition:.3s;
+}
+.card:before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,transparent,rgba(57,255,20,.07),transparent);
+    transform:translateX(-100%);transition:.55s;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:0 15px 40px rgba(0,0,0,.35),0 0 22px rgba(57,255,20,.10)}
+.card:hover:before{transform:translateX(100%)}
+.card-icon{
+    width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(57,255,20,.10);color:var(--green);margin-bottom:14px;
+    font-size:18px;
+}
+.card h3{font-size:15px;margin:0 0 7px}
+.card p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 16px}
+.card-link{font-size:12px;font-weight:800;color:var(--green)}
+
+/* =========================================
+   FEATURE - JADWAL PREDIKSI
+========================================= */
+
+.feature{
+    position:relative;
+    margin-top:13px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(57,255,20,.45);
+
+    box-shadow:
+        0 0 15px rgba(57,255,20,.15),
+        0 0 35px rgba(57,255,20,.08);
+}
+
+/* Bagian kiri */
+.feature .left{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    position:relative;
+    z-index:3;
+    margin-left:8%;
+}
+
+/* Bola */
+.ball{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+
+    display:grid;
+    place-items:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            var(--green) 45%,
+            #0d9f37
+        );
+
+    color:#041007;
+    font-size:22px;
+
+    box-shadow:
+        0 0 10px #ffffff,
+        0 0 25px rgba(57,255,20,.7),
+        0 0 45px rgba(57,255,20,.3);
+
+    animation:ballGlow 1.8s ease-in-out infinite;
+}
+
+/* Judul */
+.feature h2{
+    margin:0 0 5px;
+    font-size:17px;
+    font-weight:900;
+    color:#ffffff;
+
+    text-shadow:
+        0 0 8px rgba(255,255,255,.3);
+}
+
+/* Keterangan */
+.feature small{
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* Panah */
+.arrow{
+    position:relative;
+    z-index:3;
+
+    font-size:25px;
+    font-weight:900;
+    color:#39ff14;
+
+    text-shadow:
+        0 0 8px #39ff14,
+        0 0 20px rgba(57,255,20,.8);
+
+    animation:arrowMove 1.2s ease-in-out infinite;
+}
+
+
+/* =========================================
+   TITIK CAHAYA PUTIH MENGEJAR BORDER
+========================================= */
+
+.feature .light-runner{
+    position:absolute;
+    inset:0;
+
+    border-radius:20px;
+
+    pointer-events:none;
+
+    z-index:5;
+}
+
+/* Cahaya utama */
+.feature .light-runner::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:80px;
+    height:5px;
+
+    border-radius:100px;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.4),
+        #ffffff,
+        #ffffff,
+        rgba(255,255,255,.4),
+        transparent
+    );
+
+    box-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #ffffff,
+        0 0 25px #ffffff,
+        0 0 45px rgba(255,255,255,.7);
+
+    animation:lightRunner 3s linear infinite;
+}
+
+
+/* Ekor cahaya */
+.feature .light-runner::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:3px;
+
+    border-radius:100px;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.15),
+        rgba(255,255,255,.5),
+        transparent
+    );
+
+    filter:blur(2px);
+
+    animation:lightRunner 3s linear infinite;
+}
+
+
+/* =========================================
+   ANIMASI CAHAYA MENGELILINGI KARTU
+========================================= */
+
+@keyframes lightRunner{
+
+    /* MULAI KIRI ATAS */
+    0%{
+        top:-3px;
+        left:-90px;
+        transform:rotate(0deg);
+    }
+
+    /* JALAN DI ATAS */
+    22%{
+        top:-3px;
+        left:calc(100% - 10px);
+        transform:rotate(0deg);
+    }
+
+    /* TURUN KANAN */
+    25%{
+        top:-5px;
+        left:calc(100% - 3px);
+        transform:rotate(90deg);
+    }
+
+    47%{
+        top:calc(100% - 15px);
+        left:calc(100% - 3px);
+        transform:rotate(90deg);
+    }
+
+    /* JALAN DI BAWAH */
+    50%{
+        top:calc(100% - 3px);
+        left:calc(100% - 10px);
+        transform:rotate(180deg);
+    }
+
+    72%{
+        top:calc(100% - 3px);
+        left:-90px;
+        transform:rotate(180deg);
+    }
+
+    /* NAIK KIRI */
+    75%{
+        top:calc(100% - 15px);
+        left:-3px;
+        transform:rotate(270deg);
+    }
+
+    97%{
+        top:-15px;
+        left:-3px;
+        transform:rotate(270deg);
+    }
+
+    /* KEMBALI */
+    100%{
+        top:-3px;
+        left:-90px;
+        transform:rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   ANIMASI BOLA
+========================================= */
+
+@keyframes ballGlow{
+
+    0%,100%{
+        transform:scale(1);
+
+        box-shadow:
+            0 0 10px #ffffff,
+            0 0 22px rgba(57,255,20,.5);
+    }
+
+    50%{
+        transform:scale(1.07);
+
+        box-shadow:
+            0 0 15px #ffffff,
+            0 0 35px rgba(57,255,20,.8),
+            0 0 50px rgba(57,255,20,.4);
+    }
+}
+
+
+/* =========================================
+   ANIMASI PANAH
+========================================= */
+
+@keyframes arrowMove{
+
+    0%,100%{
+        transform:translateX(0);
+    }
+
+    50%{
+        transform:translateX(7px);
+    }
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.feature:hover{
+
+    transform:translateY(-5px) scale(1.01);
+
+    border-color:#ffffff;
+
+    box-shadow:
+        0 0 20px rgba(255,255,255,.25),
+        0 0 45px rgba(57,255,20,.35),
+        0 15px 40px rgba(0,0,0,.4);
+}
+
+.feature:hover h2{
+
+    color:#39ff14;
+
+    text-shadow:
+        0 0 8px #39ff14,
+        0 0 20px rgba(57,255,20,.7);
+}
+
+.register{
+    margin-top:18px;text-align:center;padding:26px 18px;
+    border:1px solid var(--line);border-radius:23px;
+    background:
+      radial-gradient(circle at 50% 0,rgba(57,255,20,.13),transparent 55%),
+      rgba(4,10,6,.84);
+}
+.register h2{margin:0 0 8px;font-size:22px}
+.register p{margin:0 0 18px;color:var(--muted);font-size:12px}
+
+.footer{padding:28px 0 0;text-align:center;color:#69736c;font-size:11px}
+.footer strong{color:#a9b4ad}
+.pulse{animation:pulse 2.5s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(57,255,20,0),0 0 28px rgba(57,255,20,.45)}}
+
+@media(max-width:650px){
+    .page{width:min(100% - 18px,980px);padding-top:15px}
+    .hero{padding:27px 20px 23px;border-radius:22px}
+    h1{letter-spacing:-1px}
+    .grid{grid-template-columns:1fr}
+    .topbar{margin-bottom:14px}
+    .btn{width:100%}
+    .feature{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+    <div class="topbar">
+        <div class="brand">
+            <div class="brand-badge">⚽</div>
+            <div>LIGABINTANG</div>
+        </div>
+        <button class="icon-btn" onclick="sharePage()" aria-label="Bagikan">↗</button>
+    </div>
+
+    <section class="hero">
+        <div class="eyebrow"><span class="dot"></span> Update Setiap Hari</div>
+        <h1>Jadwal & Prediksi<br>Sepak Bola Terkini</h1>
+        <p>Temukan Jadwal Pertandingan,Update Terbaru,dan akses resmi LigaBintang</p>
+
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="https://ligabintanglink.com/" target="_blank">⚡ Akses LigaBintang</a>
+            <a class="btn btn-secondary" href="https://eventligabintang.ampspeedy.com/" target="_blank">📅 Event Resmi</a>
+        </div>
+    </section>
+
+    <div class="ticker">
+        <div class="ticker-track">
+            <span>🔥 <strong>HOT UPDATE</strong> • JADWAL BOLA TERKINI</span>
+            <span>⚽ <strong>LIGABINTANG</strong> • UPDATE SETIAP HARI</span>
+            <span>🏆 <strong>MATCHDAY</strong> • CEK JADWAL SEKARANG</span>
+            <span>🔥 <strong>HOT UPDATE</strong> • JADWAL BOLA TERKINI</span>
+            <span>⚽ <strong>LIGABINTANG</strong> • UPDATE SETIAP HARI</span>
+            <span>🏆 <strong>MATCHDAY</strong> • CEK JADWAL SEKARANG</span>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2>Menu Utama</h2>
+        <small>Quick Access</small>
+    </div>
+
+    <div class="grid">
+        <a class="card" href="https://eventligabintang.ampspeedy.com/" target="_blank">
+            <div class="card-icon">📅</div>
+            <h3>Event Resmi LigaBintang</h3>
+            <p>Lihat informasi event dan pertandingan yang sedang berlangsung.</p>
+            <div class="card-link">BUKA EVENT →</div>
+        </a>
+
+        <a class="card" href="https://ligabintanglink.com/" target="_blank">
+            <div class="card-icon">🌐</div>
+            <h3>Akses Resmi LigaBintang</h3>
+            <p>Masuk ke website utama untuk mendapatkan informasi terbaru.</p>
+            <div class="card-link">BUKA WEBSITE →</div>
+        </a>
+    </div>
+
+    <div class="section-title">
+        <h2>Jadwal Pertandingan</h2>
+        <small>Match Center</small>
+    </div>
+
+    <a class="card feature featured-match"
+   href="https://shortq.org/PrediksiBolaLigabintang"
+   target="_blank">
+
+    <!-- CAHAYA PUTIH BERJALAN -->
+    <div class="light-runner"></div>
+
+    <div class="left">
+        <div class="ball">⚽</div>
+
+        <div>
+            <div class="featured-label"></div>
+
+            <h2>JadwalPrediksiLigaBintang</h2>
+
+            <small>
+                Jadwal & informasi pertandingan terbaru
+            </small>
+        </div>
+    </div>
+
+    <div class="arrow">→</div>
+
+</a>
+
+    <section class="register">
+        <h2>Siap Bergabung?</h2>
+        <p>Klik Daftar Sekarang Untuk Bergabung Bersama Kami</p>
+        <a class="btn btn-primary pulse" href="https://bintangsip.com/_View/Register.aspx?ref=1213D3" target="_blank">🚀 DAFTAR SEKARANG</a>
+    </section>
+
+    <footer class="footer">
+        <div>⚽ <strong>LIGABINTANG</strong> • Football Update</div>
+        <div style="margin-top:7px">© 2026 LigaBintang</div>
+    </footer>
+</div>
+
+<script>
+function sharePage(){
+    const url = window.location.href;
+    if(navigator.share){
+        navigator.share({title:'LigaBintang',text:'Jadwal & Berita Bola Terkini',url});
+    }else{
+        navigator.clipboard.writeText(url).then(()=>alert('Link berhasil disalin!'));
+    }
+}
+</script>
+</body>
+</html>
